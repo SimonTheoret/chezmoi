@@ -11,13 +11,19 @@ next=$HERDR_PLUGIN_STATE_DIR/next-layout
 
 case $layout in
 ed | v) ;;
-*) echo "unknown layout: $layout" >&2; exit 1 ;;
+*)
+	echo "unknown layout: $layout" >&2
+	exit 1
+	;;
 esac
 
 if [ "$mode" = new ]; then
 	cwd=$("$herdr" pane get "$HERDR_PANE_ID" | jq -r '.result.pane | .foreground_cwd // .cwd')
 	printf '%s' "$layout" >"$next"
-	"$herdr" workspace create --cwd "$cwd" --focus >/dev/null || { rm -f "$next"; exit 1; }
+	"$herdr" workspace create --cwd "$cwd" --focus >/dev/null || {
+		rm -f "$next"
+		exit 1
+	}
 	exit 0
 fi
 
@@ -41,11 +47,11 @@ fill() {
 	fi
 
 	# One tab per tool, term stays a plain shell
-	for name in term claude yazi lazygit lazydocker; do
+	for name in "term-2" "claude-3" "yazi-4" "lazygit-5" "lazydocker-6"; do
 		pane=$("$herdr" tab create --workspace "$ws" --label "$name" --no-focus | jq -r .result.root_pane.pane_id)
 		case $name in
-		term) ;;
-		claude) agent=$pane ;;
+		"term-2") ;;
+		"claude-3") agent=$pane ;;
 		*) "$herdr" pane run "$pane" "$name" >/dev/null ;;
 		esac
 	done
@@ -75,5 +81,8 @@ if [ -n "${HERDR_PLUGIN_EVENT_JSON:-}" ]; then
 else
 	ws=${HERDR_WORKSPACE_ID:-}
 fi
-[ -n "$ws" ] || { echo "no workspace id" >&2; exit 1; }
+[ -n "$ws" ] || {
+	echo "no workspace id" >&2
+	exit 1
+}
 fill "$ws"
