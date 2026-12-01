@@ -57,6 +57,19 @@
     "additionalDirectories": [
       "~/.local",
       "~/.cache"
+    ],
+    "allow": [
+      "Bash(git *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(uv *)",
+      "Bash(uvx *)",
+      "Bash(python3 *)",
+      "Read(//tmp/**)",
+      "Bash(docker *)",
+      "Bash(docker-compose *)",
+      "Bash(docker-buildx *)"
     ]
-  }
+  },
+  "outputStyle": "Concise"
 }
