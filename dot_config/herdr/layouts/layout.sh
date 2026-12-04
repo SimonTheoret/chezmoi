@@ -52,7 +52,10 @@ fill() {
 		case $name in
 		"term-2") ;;
 		"claude-3") agent=$pane ;;
-		*) "$herdr" pane run "$pane" "$name" >/dev/null ;;
+		"yazi-4") prog=yazi ;;
+		"lazygit-5") prog=lazygit ;;
+		"lazydocker-5") prog=lazydocker ;;
+		*) "$herdr" pane run "$pane" "$prog" >/dev/null ;;
 		esac
 	done
 
