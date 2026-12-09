@@ -1,6 +1,5 @@
 #!/usr/bin/env fish
 
-set -e
 echo "Installing dev environment"
 echo "Abort now if unintended"
 sleep 5
