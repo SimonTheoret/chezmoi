@@ -46,16 +46,13 @@ fill() {
 		"$herdr" pane split "$middle" --direction down --ratio 0.5 --no-focus >/dev/null
 	fi
 
-	# One tab per tool, term stays a plain shell
+	# One tab per tool labelled <program>-<tab number>, term stays a plain shell
 	for name in "term-2" "claude-3" "yazi-4" "lazygit-5" "lazydocker-6"; do
 		pane=$("$herdr" tab create --workspace "$ws" --label "$name" --no-focus | jq -r .result.root_pane.pane_id)
 		case $name in
 		"term-2") ;;
 		"claude-3") agent=$pane ;;
-		"yazi-4") prog=yazi ;;
-		"lazygit-5") prog=lazygit ;;
-		"lazydocker-5") prog=lazydocker ;;
-		*) "$herdr" pane run "$pane" "$prog" >/dev/null ;;
+		*) "$herdr" pane run "$pane" "${name%-*}" >/dev/null ;;
 		esac
 	done
 
