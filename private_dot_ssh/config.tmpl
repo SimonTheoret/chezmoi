@@ -38,4 +38,12 @@ Host bureau
 Host *
     AddKeysToAgent yes
 
+
+{{if (and (eq .chezmoi.os "darwin") (eq .chezmoi.username "stheoret") )}}
+Host git.druide.com
+    IdentityFile ~/.ssh/id_ed25519
+    AddKeysToAgent yes
+    UseKeychain yes
+{{end}}
+
 AddKeysToAgent yes
