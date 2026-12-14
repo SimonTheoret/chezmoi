@@ -103,7 +103,7 @@ if test -z "$SSH_AUTH_SOCK"
 
     if test -n "$ssh_agent_pid"
         # Try to find the socket
-        set -l socket (find /tmp -maxdepth 2 -type s -name "agent.*" -user $USER 2>/dev/null | head -1)
+        set -l socket (find -H /tmp $TMPDIR -maxdepth 2 -type s -name "agent.*" -user $USER 2>/dev/null | head -1)
         if test -n "$socket"
             set -gx SSH_AUTH_SOCK $socket
             set -gx SSH_AGENT_PID $ssh_agent_pid
