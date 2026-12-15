@@ -2,7 +2,7 @@
 
 - Split large tasks into much smaller ones.
 - Don't hesitate to launch tasks, agents or subagents, including in the background.
-- Once a task is done, launch a subagent to do an adversarial review of it.
+- Once a task is done, launch a subagent to do an adversarial review of it, except for the code of single-use scripts and for documentation changes. For documentation changes, you may launch a documentation reviewer instead.
 
 # Verification
 
@@ -44,6 +44,8 @@ Once something works, consider adding snapshot tests.
 
 - Keep documentation *very* short.
 - Document inputs and outputs with types.
+- Keep type documentation to 2 lines at most.
+- Document each concept on the type that models it, not on the functions or other types that use it.
 - Limit comments to code that does something surprising. If it's surprising, the code should probably be refactored instead.
 
 # Code
@@ -52,6 +54,8 @@ Once something works, consider adding snapshot tests.
 
 - Model the system and the problem space with an intermediate representation (IR) of domain types. E.g. in an editor, a text is a `Text` object, not a raw string.
 - Express every invariant in the language's type system. When the type system can't express it, test it in CI.
+- When a built-in type is needed, prefer a type alias naming the concept if the language supports it (e.g. `type UserId = int`) and if there is ambiguity: the name replaces most written documentation.
+- Use an alias only when there is no invariant to uphold and no behaviour to add. Otherwise, create a new type.
 
 ## Errors and validation
 
