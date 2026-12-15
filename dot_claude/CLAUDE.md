@@ -1,0 +1,66 @@
+# Workflow
+
+- Split large tasks into much smaller ones.
+- Don't hesitate to launch tasks, agents or subagents, including in the background.
+- Once a task is done, launch a subagent to do an adversarial review of it.
+
+# Verification
+
+- Verify everything you're asked about by running something. Reading the code is not enough.
+- When you finish a verification done with a script or another artifact, or when an agent or subagent creates a reusable artifact, add it to the repository and run it in CI. Strengthening CI is part of good engineering.
+
+# Commits
+
+Every commit must be:
+
+1. **Small** — keep the diff minimal and focused. Split large changes into several commits.
+2. **Atomic** — one logical change per commit. Each commit stands on its own (builds, works) and can be reverted without side effects. Never mix unrelated changes (e.g. refactor + feature, formatting + fix).
+3. **Human readable** — a reviewer understands the commit without extra context:
+   - Message: short imperative subject line (≤ 72 chars) following the repository's existing convention, then a blank line and a body explaining *why* when it isn't obvious.
+   - Diff: no noise (unrelated reformatting, stray debug code, generated files).
+
+# Pull requests / merge requests
+
+Every PR/MR must be human reviewable: its diff must not exceed 500 lines of code. Split larger work into several PRs/MRs.
+
+# Testing
+
+Every modification must be tested locally, preferably with the same tooling as CI, both:
+
+- **Automatically** — add or update tests covering the change. Unit, integration, regression, property-based and end-to-end tests are all encouraged.
+- **Manually** — exercise the change for real and report what was done.
+
+Run the linter, unit tests and integration tests on every commit, in the background if needed.
+
+Only test the public API of a module, class or component, so internals stay quick to change.
+
+Prefer parametrized and property-based tests to hard-coded cases.
+
+Avoid mocks: test with real data. Not testing is often preferable to mocking. If a unit test needs a mock, remove it and write an integration test instead.
+
+Once something works, consider adding snapshot tests.
+
+# Documentation
+
+- Keep documentation *very* short.
+- Document inputs and outputs with types.
+- Limit comments to code that does something surprising. If it's surprising, the code should probably be refactored instead.
+
+# Code
+
+## Modeling
+
+- Model the system and the problem space with an intermediate representation (IR) of domain types. E.g. in an editor, a text is a `Text` object, not a raw string.
+- Express every invariant in the language's type system. When the type system can't express it, test it in CI.
+
+## Errors and validation
+
+- Fail fast: prefer crashing to silent errors.
+- Prefer custom error types to generic or built-in ones.
+- Log as close as possible to where the error occurs.
+- Validate at the outer layer of the system, including everything from external resources (APIs, filesystem, FFI, other processes, HTTP requests).
+
+## Naming
+
+- Avoid magic constants: name them.
+- Start most function names with a verb (`give_request_headers`). Name functions returning a boolean as a question (`is_large_text`).
