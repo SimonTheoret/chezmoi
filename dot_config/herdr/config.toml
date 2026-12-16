@@ -33,6 +33,7 @@ next_agent = "alt+j"
 previous_agent = "alt+k"
 move_tab_previous = "prefix+alt+h"
 move_tab_next = "prefix+alt+l"
+clear_pane = "prefix+shift+k"
 
 [[keys.command]]
 key = "prefix+alt+i"
