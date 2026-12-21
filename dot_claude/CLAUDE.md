@@ -13,7 +13,7 @@
 
 Every commit must be:
 
-1. **Small** — keep the diff minimal and focused. Split large changes into several commits.
+1. **Small** — keep the diff minimal and focused, at most 400 lines. Split large changes into several commits.
 2. **Atomic** — one logical change per commit. Each commit stands on its own (builds, works) and can be reverted without side effects. Never mix unrelated changes (e.g. refactor + feature, formatting + fix).
 3. **Human readable** — a reviewer understands the commit without extra context:
    - Message: short imperative subject line (≤ 72 chars) following the repository's existing convention, then a blank line and a body explaining *why* when it isn't obvious.
@@ -21,7 +21,7 @@ Every commit must be:
 
 # Pull requests / merge requests
 
-Every PR/MR must be human reviewable: its diff must not exceed 500 lines of code. Split larger work into several PRs/MRs.
+Every PR/MR must be human reviewable: its diff must not exceed 400 lines of code. Split larger work into several PRs/MRs.
 
 # Testing
 
@@ -32,7 +32,18 @@ Every modification must be tested locally, preferably with the same tooling as C
 
 Run the linter, unit tests and integration tests on every commit, in the background if needed.
 
-Only test the public API of a module, class or component, so internals stay quick to change.
+During review, run mutation tests on the changed code to check that its tests catch regressions.
+
+Don't test internal code: only test the public API of the namespace (module, package) containing it, so internals stay quick to change. Needing to is usually a sign the code should be extracted into its own namespace. Exceptions:
+
+- Stable, complex code that's hard to reach through a thin public API, when extracting it isn't worth it.
+- Property-based tests of a pure core whose public API adds I/O.
+- Invariants the type system can't express: check them with a `check_invariants()` called after public operations.
+- Error paths reachable from outside only with a mock: test the internal code with real data instead.
+- Temporary scaffolding (characterization tests during a refactor, bug isolation): delete it or move it to the public API afterwards.
+- Languages where it's idiomatic (Rust `#[cfg(test)] mod tests`, Go same-package tests).
+
+A test that breaks under a behaviour-preserving refactor tests the wrong thing.
 
 Prefer parametrized and property-based tests to hard-coded cases.
 
