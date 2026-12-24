@@ -45,6 +45,8 @@ Don't test internal code: only test the public API of the namespace (module, pac
 
 A test that breaks under a behaviour-preserving refactor tests the wrong thing.
 
+Don't test the tests: test code (helpers, fixtures, generators, test utilities) never gets tests of its own. Mutation testing is what checks the tests.
+
 Prefer parametrized and property-based tests to hard-coded cases.
 
 Avoid mocks: test with real data. Not testing is often preferable to mocking. If a unit test needs a mock, remove it and write an integration test instead.
