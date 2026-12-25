@@ -2,7 +2,7 @@ id = "layouts"
 name = "Layouts"
 version = "0.1.0"
 min_herdr_version = "0.9.5"
-description = "Ports of the zellij ed and v layouts, new workspaces and the startup one get v"
+description = "Ports of the zellij ed and v layouts, new workspaces and the startup one get v, restored ones get their programs back"
 platforms = ["linux", "macos"]
 
 [[actions]]
