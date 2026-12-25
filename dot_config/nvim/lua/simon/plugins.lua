@@ -12,10 +12,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-    {
-        'nvim-telescope/telescope-fzf-native.nvim',
-        build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install'
-    },
+    { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
     {
         "folke/todo-comments.nvim",
         event = { "BufReadPost", "BufNewFile" },
@@ -216,7 +213,7 @@ require("lazy").setup({
             require("simon.lsp")
         end,
     },
-    { "onsails/lspkind-nvim", lazy = true },
+    { "onsails/lspkind-nvim",                     lazy = true },
     {
         "mrcjkb/rustaceanvim",
         version = "^9",
