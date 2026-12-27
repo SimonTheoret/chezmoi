@@ -712,6 +712,13 @@ require("lazy").setup({
             vim.cmd([[colorscheme gruvbox]])
         end
     },
+    {
+        'nvim-lualine/lualine.nvim',
+        dependencies = { 'nvim-tree/nvim-web-devicons' },
+        config = function ()
+            require('lualine').setup({ theme = 'gruvbox_dark' })
+        end
+    },
 }, {
     performance = {
         rtp = {
