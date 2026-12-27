@@ -15,6 +15,8 @@ return {
     lazy = false,
     ---@type snacks.Config
     opts = {
+        bigfile = {},
+        quickfile = {},
         indent = {},
         scope = {},
         lazygit = {
