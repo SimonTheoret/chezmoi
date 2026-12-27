@@ -15,6 +15,8 @@ return {
     lazy = false,
     ---@type snacks.Config
     opts = {
+        indent = {},
+        scope = {},
         lazygit = {
             config = {
                 -- Empty commands override the ones in lazygit's own config, which would win over editPreset

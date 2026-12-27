@@ -260,10 +260,6 @@ require("lazy").setup({
             })
         end,
     },
-
-    {
-        "saghen/blink.indent",
-    },
     {
         "tpope/vim-dispatch",
         keys = {
