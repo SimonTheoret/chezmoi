@@ -61,7 +61,8 @@ return {
         { "<leader>sb",       pick("lines"),                                    desc = "Buffer lines" },
         { "<leader>sB",       pick("grep_buffers"),                             desc = "Grep open buffers" },
         { "<leader>sg",       pick("grep"),                                     desc = "Grep" },
-        { "<leader>sw",       pick("grep_word"),                                desc = "Grep word or selection",     mode = { "n", "x" } },
+        { "<leader>sw",       pick("grep_word"),                                desc = "Grep word" },
+        { "<leader>sw",       pick("grep_word", { args = {} }),                 desc = "Grep selection",             mode = "x" },
 
         { '<leader>s"',       pick("registers"),                                desc = "Registers" },
         { "<leader>s/",       pick("search_history"),                           desc = "Search history" },
