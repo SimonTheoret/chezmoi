@@ -8,8 +8,10 @@ M.os = { edit = finish:format(""), editAtLine = finish:format("{{line}}") }
 ---@param line? integer
 function M.finish_edit(line)
     if line then
-        -- snacks moves the file out of the float, into the previous window
-        pcall(vim.api.nvim_win_set_cursor, vim.fn.win_getid(vim.fn.winnr("#")), { line, 0 })
+        -- snacks moves a newly opened file from the float to the previous window; an already visible one is focused
+        local in_float = vim.api.nvim_win_get_config(0).relative ~= ""
+        local win = in_float and vim.fn.win_getid(vim.fn.winnr("#")) or 0
+        pcall(vim.api.nvim_win_set_cursor, win, { line, 0 })
     end
     for _, terminal in ipairs(Snacks.terminal.list()) do
         if type(terminal.cmd) == "table" and terminal.cmd[1] == "lazygit" then
