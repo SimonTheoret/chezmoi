@@ -82,7 +82,6 @@ vim.opt.rtp:prepend(lazypath)
 vim.keymap.set("n", "Y", "y$", { noremap = true })
 vim.keymap.set("n", "n", "nzz", { noremap = true })
 vim.keymap.set("n", "N", "Nzz", { noremap = true })
-
 vim.keymap.set("n", "\\", "<Plug>(MatchitNormalForward)", { desc = "Matching pair" })
 vim.keymap.set("x", "\\", "<Plug>(MatchitVisualForward)", { desc = "Matching pair" })
 vim.keymap.set("o", "\\", "<Plug>(MatchitOperationForward)", { desc = "Matching pair" })
@@ -102,6 +101,7 @@ local function key_binding(key, command, description)
     vim.keymap.set("n", "<leader>" .. key, rhs, { desc = description })
 end
 
+key_binding("u", "noh", "Stop highlight")
 key_binding("lr", vim.lsp.buf.rename, "Rename")
 key_binding("lR", vim.lsp.buf.references, "Find References")
 key_binding("ld", vim.lsp.buf.definition, "Go to Definition")
@@ -288,17 +288,12 @@ require("lazy").setup({
         config = function()
             require("luasnip.loaders.from_vscode").lazy_load()
             local snip = require("luasnip")
-            local types = require("luasnip.util.types")
 
             local s = snip.s
             local fmt = require("luasnip.extras.fmt").fmt
 
             local i = snip.insert_node
-            local t = snip.text_node
             local f = snip.function_node
-            local c = snip.choice_node
-
-            local rep = require("luasnip.extras").rep
 
             snip.config.set_config({
                 history = true,
@@ -715,7 +710,7 @@ require("lazy").setup({
     {
         'nvim-lualine/lualine.nvim',
         dependencies = { 'nvim-tree/nvim-web-devicons' },
-        config = function ()
+        config = function()
             require('lualine').setup({ theme = 'gruvbox_dark' })
         end
     },
