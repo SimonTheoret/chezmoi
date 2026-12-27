@@ -15,6 +15,12 @@ return {
     lazy = false,
     ---@type snacks.Config
     opts = {
+        lazygit = {
+            config = {
+                -- Empty commands override the ones in lazygit's own config, which would win over editPreset
+                os = { edit = "", editAtLine = "", editAtLineAndWait = "", editPreset = "nvim-remote" },
+            },
+        },
         picker = {
             sources = {
                 files = { hidden = true },
@@ -40,6 +46,7 @@ return {
         { "<leader>fp",       pick("projects"),                                 desc = "Projects" },
         { "<leader>fr",       pick("recent"),                                   desc = "Recent files" },
 
+        { "<leader>gg",       function() Snacks.lazygit() end,                  desc = "Lazygit" },
         { "<leader>gb",       pick("git_branches"),                             desc = "Git branches" },
         { "<leader>gl",       pick("git_log"),                                  desc = "Git log" },
         { "<leader>gL",       pick("git_log_line"),                             desc = "Git log line" },
