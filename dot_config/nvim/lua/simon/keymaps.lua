@@ -29,10 +29,10 @@ key_binding("Td", "Trouble diagnostics", "Diagnostics")
 key_binding("Tt", "Trouble todo", "TO-DO comments")
 
 key_binding("o", "Oil", "Edit files (oil)")
-key_binding("tt", "term", "Open terminal")
 key_binding("tt",
     function()
+        -- 'shell' is bash for :! commands; interactive terminals use the login shell
         local shell = vim.env.SHELL or ""
-        vim.cmd("term" .. shell)
+        Snacks.terminal(nil, { shell = shell ~= "" and shell or nil })
     end,
-    "Open terminal")
+    "Toggle terminal")
