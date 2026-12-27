@@ -12,25 +12,21 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-    { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
     {
         "folke/todo-comments.nvim",
         event = { "BufReadPost", "BufNewFile" },
         dependencies = "nvim-lua/plenary.nvim",
+        keys = {
+            { "<leader>st", function() Snacks.picker.todo_comments() end, desc = "Todo comments" },
+            {
+                "<leader>sT",
+                function() Snacks.picker.todo_comments({ keywords = { "TODO", "FIX", "FIXME" } }) end,
+                desc = "Todo/Fix/Fixme comments",
+            },
+        },
         config = function()
             require("todo-comments").setup({})
         end,
-    },
-    {
-        "DrKJeff16/project.nvim",
-        tag = "v6.5.0-1",
-        lazy = false,
-        opts = {
-            different_owners = { allow = false, notify = false },
-        },
-        keys = {
-            { "<leader>pp", "<Cmd>Telescope projects<CR>", desc = "Search projects" },
-        },
     },
     {
         "lewis6991/gitsigns.nvim",

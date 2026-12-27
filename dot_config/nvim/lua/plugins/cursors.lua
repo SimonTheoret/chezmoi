@@ -14,13 +14,13 @@ return {
         set({ "n", "x" }, "<leader><down>", function() mc.lineSkipCursor(1) end)
 
         set({ "n", "x" }, "<leader>n", function() mc.matchAddCursor(1) end)
-        set({ "n", "x" }, "<leader>s", function() mc.matchSkipCursor(1) end)
+        set({ "n", "x" }, "<leader>q", function() mc.matchSkipCursor(1) end)
         set({ "n", "x" }, "<leader>N", function() mc.matchAddCursor(-1) end)
-        set({ "n", "x" }, "<leader>S", function() mc.matchSkipCursor(-1) end)
+        set({ "n", "x" }, "<leader>Q", function() mc.matchSkipCursor(-1) end)
 
         set({ "n", "x" }, "<c-q>", mc.toggleCursor)
 
-        set("n", "<leader>/A", mc.searchAllAddCursors)
+        set("n", "<leader>A", mc.searchAllAddCursors)
 
         set("x", "S", mc.splitCursors)
 
