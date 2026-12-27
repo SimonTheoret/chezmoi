@@ -33,18 +33,6 @@ require("lazy").setup({
         },
     },
     {
-        "cetanu/key-menu.nvim",
-        config = function()
-            require("key-menu").setup({
-                window = {
-                    border = "rounded",
-                    winblend = 10,
-                    position = "center",
-                },
-            })
-        end,
-    },
-    {
         "lewis6991/gitsigns.nvim",
         event = { "BufReadPre", "BufNewFile" },
         dependencies = { "nvim-lua/plenary.nvim" },
@@ -213,7 +201,6 @@ require("lazy").setup({
             require("simon.lsp")
         end,
     },
-    { "onsails/lspkind-nvim",                     lazy = true },
     {
         "mrcjkb/rustaceanvim",
         version = "^9",
@@ -229,15 +216,6 @@ require("lazy").setup({
         end,
     },
     {
-        "amrbashir/nvim-docs-view",
-        cmd = { "DocsViewToggle" },
-        config = function()
-            require("docs-view").setup({
-                position = "bottom",
-            })
-        end,
-    },
-    {
         "stevearc/oil.nvim",
         config = function()
             require("oil").setup({
@@ -245,21 +223,6 @@ require("lazy").setup({
                     ["<Del>"] = { "actions.parent", mode = "n" },
                 },
             })
-        end,
-    },
-    {
-        "stevearc/dressing.nvim",
-        lazy = true,
-        init = function()
-            for _, name in ipairs({ "select", "input" }) do
-                vim.ui[name] = function(...)
-                    require("lazy").load({ plugins = { "dressing.nvim" } })
-                    return vim.ui[name](...)
-                end
-            end
-        end,
-        config = function()
-            require("dressing").setup()
         end,
     },
     {
@@ -304,19 +267,6 @@ require("lazy").setup({
 
     {
         "saghen/blink.indent",
-    },
-
-    {
-        "stevearc/quicker.nvim",
-        ft = "qf",
-        config = function()
-            require("quicker").setup()
-        end,
-    },
-
-    {
-        "nstefan002/screenkey.nvim",
-        cmd = "Screenkey",
     },
     {
         "tpope/vim-dispatch",

@@ -15,12 +15,7 @@ local function key_binding(key, command, description)
     vim.keymap.set("n", "<leader>" .. key, rhs, { desc = description })
 end
 
-local key_menu = require("key-menu")
-key_menu.set("n", "<Space>")
 
-key_binding("u", "noh", "Clear highlights")
-
-key_menu.set("n", "<Space>l", { desc = "LSP" })
 key_binding("lr", vim.lsp.buf.rename, "Rename")
 key_binding("lR", vim.lsp.buf.references, "Find References")
 key_binding("ld", vim.lsp.buf.definition, "Go to Definition")
@@ -29,7 +24,6 @@ key_binding("le", vim.diagnostic.open_float, "Diagnostics")
 key_binding("li", vim.lsp.buf.incoming_calls, "Incoming Calls")
 key_binding("lo", vim.lsp.buf.outgoing_calls, "Outgoing Calls")
 
-key_menu.set("n", "<Space>f", { desc = "󰈞 Find" })
 
 key_binding("Td", "Trouble diagnostics", "Diagnostics")
 key_binding("Tt", "Trouble todo", "TO-DO comments")
