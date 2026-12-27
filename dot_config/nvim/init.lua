@@ -662,7 +662,7 @@ require("lazy").setup({
             { "<leader>sM",       pick("man"),                                       desc = "Man pages" },
             { "<leader>sp",       pick("lazy"),                                      desc = "Plugin specs" },
             { "<leader>sq",       pick("qflist"),                                    desc = "Quickfix list" },
-            { "<leader>sR",       pick("resume"),                                    desc = "Resume last picker" },
+            { "<leader>'",        pick("resume"),                                    desc = "Resume last picker" },
             { "<leader>su",       pick("undo"),                                      desc = "Undo history" },
             { "<leader>uC",       pick("colorschemes"),                              desc = "Colorschemes" },
 
