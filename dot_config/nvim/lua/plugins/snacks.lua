@@ -19,12 +19,7 @@ return {
         quickfile = {},
         indent = {},
         scope = {},
-        lazygit = {
-            config = {
-                -- Empty commands override the ones in lazygit's own config, which would win over editPreset
-                os = { edit = "", editAtLine = "", editAtLineAndWait = "", editPreset = "nvim-remote" },
-            },
-        },
+        lazygit = { config = { os = require("simon.lazygit").os } },
         picker = {
             sources = {
                 files = { hidden = true },
