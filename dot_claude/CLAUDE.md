@@ -23,6 +23,8 @@ Every commit must be:
 
 Every PR/MR must be human reviewable: its diff must not exceed 400 lines of code. Split larger work into several PRs/MRs.
 
+After every push to a repo or PR/MR, inspect the CI/CD pipeline until it finishes. If it fails, read the logs, fix the cause and push again. The work is not done until the pipeline passes; report any failure you cannot fix.
+
 # Testing
 
 Every modification must be tested locally, preferably with the same tooling as CI, both:
