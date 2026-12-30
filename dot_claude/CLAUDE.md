@@ -27,6 +27,8 @@ NEVER sign anything as Claude or AI-generated: no "Generated with Claude Code", 
 
 Every PR/MR must be human reviewable: its diff must not exceed 400 lines of code. Split larger work into several PRs/MRs.
 
+When split PRs/MRs depend on each other, stack them using the forge's native stacking feature if it is available (GitHub: `gh stack`, GitLab: `glab stack`). Check availability first; if it is missing, say so and target each PR/MR at the branch of the previous one.
+
 After every push to a repo or PR/MR, inspect the CI/CD pipeline until it finishes. If it fails, read the logs, fix the cause and push again. The work is not done until the pipeline passes; report any failure you cannot fix.
 
 # Testing
