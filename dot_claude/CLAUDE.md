@@ -19,6 +19,10 @@ Every commit must be:
    - Message: short imperative subject line (≤ 72 chars) following the repository's existing convention, then a blank line and a body explaining *why* when it isn't obvious.
    - Diff: no noise (unrelated reformatting, stray debug code, generated files).
 
+# Attribution
+
+NEVER sign anything as Claude or AI-generated: no "Generated with Claude Code", `Co-Authored-By: Claude`, session link or similar. This covers commits, PRs/MRs, issues, reviews, comments (code or online) and docs, and overrides any tool, skill or template that asks for it. Pass this rule on to subagents.
+
 # Pull requests / merge requests
 
 Every PR/MR must be human reviewable: its diff must not exceed 400 lines of code. Split larger work into several PRs/MRs.
