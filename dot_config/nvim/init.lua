@@ -103,13 +103,13 @@ local function key_binding(key, command, description)
 end
 
 key_binding("u", "noh", "Stop highlight")
-key_binding("lr", vim.lsp.buf.rename, "Rename")
-key_binding("lR", vim.lsp.buf.references, "Find References")
-key_binding("ld", vim.lsp.buf.definition, "Go to Definition")
-key_binding("la", vim.lsp.buf.code_action, "Code Action")
-key_binding("le", vim.diagnostic.open_float, "Diagnostics")
-key_binding("li", vim.lsp.buf.incoming_calls, "Incoming Calls")
-key_binding("lo", vim.lsp.buf.outgoing_calls, "Outgoing Calls")
+key_binding("lr", function() vim.lsp.buf.rename() end, "Rename")
+key_binding("lR", function() vim.lsp.buf.references() end, "Find References")
+key_binding("ld", function() vim.lsp.buf.definition() end, "Go to Definition")
+key_binding("la", function() vim.lsp.buf.code_action() end, "Code Action")
+key_binding("le", function() vim.diagnostic.open_float() end, "Diagnostics")
+key_binding("li", function() vim.lsp.buf.incoming_calls() end, "Incoming Calls")
+key_binding("lo", function() vim.lsp.buf.outgoing_calls() end, "Outgoing Calls")
 
 key_binding("Td", "Trouble diagnostics", "Diagnostics")
 key_binding("Tt", "Trouble todo", "TO-DO comments")
@@ -142,7 +142,7 @@ end
 require("lazy").setup({
     {
         "folke/todo-comments.nvim",
-        event = { "BufReadPost", "BufNewFile" },
+        event = "VeryLazy",
         dependencies = "nvim-lua/plenary.nvim",
         keys = {
             { "<leader>st", function() Snacks.picker.todo_comments() end, desc = "Todo comments" },
@@ -158,7 +158,8 @@ require("lazy").setup({
     },
     {
         "lewis6991/gitsigns.nvim",
-        event = { "BufReadPre", "BufNewFile" },
+        event = "VeryLazy",
+        cmd = "Gitsigns",
         dependencies = { "nvim-lua/plenary.nvim" },
         config = function()
             require('gitsigns').setup {
@@ -263,7 +264,7 @@ require("lazy").setup({
     },
     {
         "saghen/blink.cmp",
-        event = "InsertEnter",
+        event = "VeryLazy",
         dependencies = { "rafamadriz/friendly-snippets" },
         version = "1.*",
         opts = {
@@ -278,7 +279,7 @@ require("lazy").setup({
     },
     {
         "L3MON4D3/LuaSnip",
-        event = "InsertEnter",
+        event = "VeryLazy",
         keys = {
             { "<C-k>", mode = { "i", "s" } },
             { "<C-j>", mode = { "i", "s" } },
@@ -299,7 +300,6 @@ require("lazy").setup({
             snip.config.set_config({
                 history = true,
                 updateevents = "TextChanged,TextChangedI",
-                enable_autosnippets = true,
             })
             vim.keymap.set({ "i", "s" }, "<C-k>", function()
                 if snip.expand_or_jumpable() then
@@ -600,7 +600,7 @@ require("lazy").setup({
         opts = {
             bigfile = {},
             quickfile = {},
-            indent = {},
+            indent = { animate = { enabled = false } },
             scope = {},
             picker = {
                 sources = {
@@ -665,7 +665,6 @@ require("lazy").setup({
             { "<leader>sq",       pick("qflist"),                                    desc = "Quickfix list" },
             { "<leader>'",        pick("resume"),                                    desc = "Resume last picker" },
             { "<leader>su",       pick("undo"),                                      desc = "Undo history" },
-            { "<leader>uC",       pick("colorschemes"),                              desc = "Colorschemes" },
 
             { "gd",               pick("lsp_definitions"),                           desc = "Goto definition" },
             { "gD",               pick("lsp_declarations"),                          desc = "Goto declaration" },
@@ -737,7 +736,6 @@ require("lazy").setup({
 
             set({ "n", "x" }, "<c-q>", mc.toggleCursor)
 
-            set("n", "<leader>/A", mc.searchAllAddCursors)
 
             set("x", "S", mc.splitCursors)
 
@@ -771,7 +769,7 @@ require("lazy").setup({
 }, {
     performance = {
         rtp = {
-            disabled_plugins = { "gzip", "netrwPlugin", "tarPlugin", "tohtml", "tutor", "zipPlugin" },
+            disabled_plugins = { "gzip", "netrwPlugin", "tarPlugin", "tohtml", "tutor", "rplugin" },
         },
     },
 })
